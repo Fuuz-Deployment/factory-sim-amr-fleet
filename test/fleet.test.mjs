@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { Simulator } from '@plant-sim/sim-core';
+import { Simulator } from '@fuuz-sims/sdk';
 import { FleetRuntime } from '../src/fleet.mjs';
 import { SITE, ROBOTS, TYPES, MISSIONS, nodeById, stationById as ST } from '../src/site.mjs';
 const stationById = id => ST[id]?.kind;

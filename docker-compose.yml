@@ -1,18 +1,18 @@
 # AMR fleet: 10 robots speaking VDA 5050 2.0 + the fleet manager, publishing to the shared mqtt-broker
-# (apps/mqtt-factory/docker-compose.yml, 172.30.0.51:1883).
-# With the rest:  docker compose up -d --build                                                         (from sims/, root compose)
-# Alone:          docker compose -p plant-sims -f apps/mqtt-factory/docker-compose.yml -f apps/mqtt-amr-fleet/docker-compose.yml up -d --build mqtt-broker mqtt-amr-fleet
+# (the MQTT factory simulator's broker, github.com/Fuuz-Deployment/factory-sim-mqtt-factory, 172.30.0.51:1883).
+# From source, for development: start that repo's broker first (docker compose up -d mqtt-broker there), then
+#   docker compose up -d --build
 #
 # On the plant-floor network: 172.30.0.53 (UI 8080, fleet REST 8090). From the PC: UI http://localhost:7053,
 # REST http://localhost:8053/api/v1/robots. The robots are MQTT clients; they reconnect until the broker is up.
 
 services:
   mqtt-amr-fleet:
-    build: { context: ../.., dockerfile: apps/mqtt-amr-fleet/Dockerfile }
-    image: plant-sim/mqtt-amr-fleet:0.1.0
+    build: .
+    image: plant-sim-mqtt-amr-fleet:dev
     hostname: mqtt-amr-fleet
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ${MQTT_AMR_FLEET_PRESET:-acme-columbus-dc}
       DEVICE_NAME: ${MQTT_AMR_FLEET_DEVICE_NAME:-}
