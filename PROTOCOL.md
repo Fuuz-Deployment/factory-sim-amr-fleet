@@ -71,8 +71,8 @@ so the **mqttClient driver reads it natively**: a subscription with `topics: ['u
 on MQTT too (one more subscription), and its REST API is there for an `HTTPClient` + edge-flow poll if wanted.
 
 **Choice:** VDA 5050 `state`, `visualization`, `connection` and `factsheet` per robot + a fleet-manager topic tree
-`acme/columbus-dc/fleet/{status,kpi,missions,events}` (JSON), all on the shared `mqtt-broker` (172.30.0.51:1883) on
-the plant-floor network, plus a small read/write REST API on port 8090. The interfaceName is the default `uagv`; the
+`acme/columbus-dc/fleet/{status,kpi,missions,events}` (JSON), all on the shared MQTT broker (`mqtt-broker:1883`
+from the Fuuz gateway, `localhost:1883` from the simulator), plus a small read/write REST API (port 8053 under the fuuz-sim app). The interfaceName is the default `uagv`; the
 mqtt-factory AGVs also publish `uagv/v2/ACME-AGV/…` on the same broker, so the Fuuz subscriptions name this fleet's two
 manufacturers (`ACME-Robotics`, `VectorMotion`) instead of `uagv/#`.
 
@@ -99,7 +99,7 @@ The `mqttPublish` function has no reply, so a flow can't return the accepted id 
 The gateway's `HTTPRequest` returns the fleet manager's answer, which is also how an MES talks to MiR / OTTO fleet
 managers. So: the screen's **native** request form (Options inputs fed by `GET /api/v1/mission-options`, a Flow
 Button) → the screen's inline web flow → Execute Flow `simsAmrMissionRequest` (System flow, inputs whitelisted to
-bounded strings) → `$executeDeviceFunction` on the HTTP Client device `simsAmrFleetRest` (`http://172.30.0.53:8090`)
+bounded strings) → `$executeDeviceFunction` on the HTTP Client device `simsAmrFleetRest` (`http://host.docker.internal:8053`)
 through `sims-gateway` → fleet manager; the answer goes back into the form (and the dashboard page's tracker).
 The dashboard page itself makes no API calls.
 The MQTT request / reply topics exist too, for MQTT-only clients.
