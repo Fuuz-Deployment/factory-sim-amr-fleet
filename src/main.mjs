@@ -40,7 +40,7 @@ export const meta = {
     { key: 'visualizationIntervalMs', label: 'Visualization interval (ms)', type: 'number' },
     { key: 'fleetIntervalMs', label: 'Fleet KPI interval (ms)', type: 'number' },
     { key: 'fleetTopic', label: 'Fleet manager topic', type: 'text', mono: true, hint: 'acme/columbus-dc/fleet' },
-    { key: 'restPort', label: 'Fleet REST port', type: 'number', hint: '0 = off; restart to apply in Docker (port mapping)' }
+    { key: 'restPort', label: 'Fleet REST port', type: 'number', hint: '0 = off; restart to apply (REST_PORT overrides it)' }
   ],
   endpoints: sim => {
     const s = sim.cfg.settings || {};

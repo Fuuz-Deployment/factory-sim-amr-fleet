@@ -1,6 +1,6 @@
 {
   "name": "factory-sim-amr-fleet",
-  "version": "1.3.3",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "AMR fleet simulator (ACME Columbus DC): 10 autonomous mobile robots speaking VDA 5050 2.0 over MQTT, plus the fleet manager's KPIs, mission queue, events and REST API.",

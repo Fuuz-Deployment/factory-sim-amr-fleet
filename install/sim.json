@@ -11,5 +11,19 @@
   "needs": [
     "broker"
   ],
-  "bundles": []
+  "bundles": [],
+  "env": {
+    "PRESET": "acme-columbus-dc",
+    "BROKER_URL": "mqtt://localhost:1883",
+    "REST_PORT": "8053"
+  },
+  "fuuz": {
+    "package": "Plant Sim AMR Fleet",
+    "packageVersion": "1.2.4",
+    "dashboardRoute": "/simsAmr/plantSimAmrFleetDashboard",
+    "devices": [
+      "simsAmrFleetMqtt",
+      "simsAmrFleetRest"
+    ]
+  }
 }

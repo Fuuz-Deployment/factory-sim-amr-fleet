@@ -4,29 +4,26 @@
 
 Ten autonomous mobile robots (VDA 5050 over MQTT) and their fleet manager's REST API.
 
-This is the **AMR fleet (VDA 5050 over MQTT)** simulator (`mqtt-amr-fleet`) of the [Factory Simulation Suite](https://github.com/Fuuz-Deployment/factory-simulation-suite). It runs in Docker on
-your own computer, speaks its native protocol on ports 7053, 8053, and has its own web page at http://localhost:7053
+This is the **AMR fleet (VDA 5050 over MQTT)** simulator (`mqtt-amr-fleet`) of the [Factory Simulation Suite](https://github.com/Fuuz-Deployment/factory-simulation-suite). It runs on your
+own computer in the fuuz-sim app, speaks its native protocol on ports 7053, 8053, and has its own web page at http://localhost:7053
 to watch it run and inject faults. Nothing is installed into Fuuz from here: that is Part 2.
 
 ## How the two parts fit
 
 | | What it is | Where it runs | Marketplace listing |
 |---|---|---|---|
-| Part 1 | This simulator | Docker on your computer | [Factory Sim AMR Fleet](https://marketplace.fuuz.com/apps/factory-sim-amr-fleet) |
+| Part 1 | This simulator | The fuuz-sim app on your computer | [Factory Sim AMR Fleet](https://marketplace.fuuz.com/apps/factory-sim-amr-fleet) |
 | Part 2 | Its Fuuz package: 2 devices, 5 device subscriptions, 4 data flows and 1 screen | Your Fuuz tenant | [Factory Sim AMR Fleet Package](https://marketplace.fuuz.com/apps/factory-pkg-amr-fleet) |
-| Suite | Installer, launch panel and the shared device gateway (`sims-gateway`) | Your computer | [Factory Simulation Suite](https://marketplace.fuuz.com/apps/factory-simulation-suite) |
+| Suite | The fuuz-sim app (setup wizard, dashboard, MCP server) and the shared device gateway (`sims-gateway`, in Docker) | Your computer | [Factory Simulation Suite](https://marketplace.fuuz.com/apps/factory-simulation-suite) |
 
-The suite's installer and launch panel install only the version Fuuz approved on this simulator's listing: the
-release has to come from the approved commit, and its Docker image is pinned by digest.
+The fuuz-sim app installs only the version Fuuz approved on this simulator's listing: the release has to come
+from the approved commit.
 
 ## Install the simulator
 
-- **Windows:** download [Install-AMRFleet.cmd](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/Install-AMRFleet.cmd) and double-click it, or in PowerShell
-  `& ([scriptblock]::Create((irm https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.ps1))) -Sim mqtt-amr-fleet`.
-- **macOS or Linux:** `curl -fsSL https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.sh | bash -s -- mqtt-amr-fleet`
-
-The installer installs Docker if you don't have it (it asks first), starts the simulator and the shared device
-gateway, and opens the launch panel at http://localhost:7990. Open **AMR Fleet** there, or go to http://localhost:7053.
+The fuuz-sim installer (Factory Simulation Suite) for Windows, macOS and Linux runs this simulator: pick
+**AMR Fleet** in the setup wizard and turn it on in the dashboard, then open it there or go to
+http://localhost:7053. The installer is not released yet.
 
 ## Connect it to Fuuz (Part 2)
 
@@ -40,8 +37,7 @@ For development, demos and training, not for production use.
 
 ## The simulator's source
 
-This repo holds the simulator's source, tests and image build. See [SIMULATOR.md](SIMULATOR.md) for the
-device, its protocol and how to run it. A `vX.Y.Z` tag (matching `package.json`) runs the tests, pushes
-`ghcr.io/fuuz-deployment/plant-sim-mqtt-amr-fleet:X.Y.Z` and publishes the release that the Factory Simulation
-Suite installs once Fuuz approves the version on the marketplace. It is built on the
-[Factory Simulation Suite SDK](https://github.com/Fuuz-Deployment/factory-sim-sdk).
+This repo holds the simulator's source and tests. See [SIMULATOR.md](SIMULATOR.md) for the device, its protocol
+and how to run it from source. A `vX.Y.Z` tag (matching `package.json`) runs the tests and publishes the release
+(its `sim.json` and Fuuz package) that the fuuz-sim app installs once Fuuz approves the version on the
+marketplace. It is built on the [Factory Simulation Suite SDK](https://github.com/Fuuz-Deployment/factory-sim-sdk).
