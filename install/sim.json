@@ -19,7 +19,7 @@
   },
   "fuuz": {
     "package": "Plant Sim AMR Fleet",
-    "packageVersion": "1.2.4",
+    "packageVersion": "1.2.6",
     "dashboardRoute": "/simsAmr/plantSimAmrFleetDashboard",
     "devices": [
       "simsAmrFleetMqtt",
